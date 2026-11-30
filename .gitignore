@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!frontend/.env.real
 
 # Python
 __pycache__/
@@ -19,3 +20,7 @@ dist/
 .idea/
 .vscode/
 .DS_Store
+
+# Node
+node_modules/
+frontend/dist/
