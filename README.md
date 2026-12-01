@@ -64,7 +64,7 @@ CodeQL is optional and used for research runs only ([licence check](docs/licence
 | Project management and risks | [docs/project-management.md](docs/project-management.md) |
 | Supervisor feedback | [docs/supervisor-feedback.md](docs/supervisor-feedback.md) |
 
-YouTrack project: TODO (add the link).
+YouTrack project: [mydiploma.youtrack.cloud](https://mydiploma.youtrack.cloud).
 
 ## Setup, run, test
 
