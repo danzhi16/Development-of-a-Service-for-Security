@@ -29,15 +29,22 @@ Supervisor: Arstan Makatov, senior lecturer.
 
 ## Scope and status
 
-Pre-defense 1 (24 October 2026): analysis and design are done, no running service yet.
+Pre-defense 1 (24 October 2026): analysis and design are done.
+
+Pre-defense 2 (1 December 2026): the pipeline runs end to end. `POST /runs` queues generation jobs,
+the generation worker calls an OpenAI-compatible model server, the analysis worker scans the code
+with Bandit and stores CWE-mapped findings, and `GET /runs/{id}` returns progress and findings.
+It is tested with a stub model server (`compose.stub.yaml`). The web UI (Vue 3) runs on mocked data
+or on the real API. Next: Semgrep adapter, runs with real models through Ollama, UI on live runs.
+
 The scope and non-goals are in the proposal. Early pipeline experiments live in the course
 research project (pilot with Bandit on 15 Python tasks), summarised in
 [docs/pilot-results.md](docs/pilot-results.md).
 
-## Technologies (proposed)
+## Technologies
 
-Python, FastAPI, PostgreSQL, Redis, RabbitMQ, vLLM / Ollama, Bandit, Semgrep, CodeQL, Docker,
-a web UI framework (open decision). Justification: [docs/technology-comparison.md](docs/technology-comparison.md).
+Python, FastAPI, PostgreSQL, RabbitMQ, vLLM / Ollama, Bandit, Semgrep, Docker, Vue 3 + Vite.
+CodeQL is optional and used for research runs only ([licence check](docs/licence-check.md)). Justification: [docs/technology-comparison.md](docs/technology-comparison.md).
 
 ## Documentation
 
@@ -57,7 +64,7 @@ a web UI framework (open decision). Justification: [docs/technology-comparison.m
 | Project management and risks | [docs/project-management.md](docs/project-management.md) |
 | Supervisor feedback | [docs/supervisor-feedback.md](docs/supervisor-feedback.md) |
 
-YouTrack project: TODO (add the link).
+YouTrack project: [mydiploma.youtrack.cloud](https://mydiploma.youtrack.cloud).
 
 ## Setup, run, test
 
